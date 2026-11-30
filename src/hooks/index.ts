@@ -106,7 +106,7 @@ export const BACKGROUNDS = [
 ] as const;
 export type Background = (typeof BACKGROUNDS)[number]["id"];
 const BACKGROUND_KEY = "dim-bg";
-export const DEFAULT_BACKGROUND: Background = "rain";
+export const DEFAULT_BACKGROUND: Background = "waves";
 
 function readStoredBackground(): Background {
   try {

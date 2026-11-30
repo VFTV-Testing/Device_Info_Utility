@@ -205,7 +205,7 @@ export function SignInPage({
       tags: [<Cpu key="d" className="size-4" />, <Activity key="e" className="size-4" />],
       who: "Moderators",
       title: "Moderator pass key",
-      description: "Works on corporate laptops. Edit devices and update Device health with your pass key.",
+      description: "Edit devices and update Device health with your name and pass key.",
       action: tokenOpen ? "Enter your pass key below" : "Use the pass key",
       ariaLabel: "Sign in as moderator",
       active: tokenOpen,
