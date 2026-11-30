@@ -131,7 +131,7 @@ export function AppShell() {
             </div>
             <div className="min-w-0">
               <h1 className="truncate font-display text-[14px] font-bold leading-tight text-fg">Device Manager</h1>
-              {config?.viewOnly ? (
+              {config?.viewOnly || config?.moderator ? (
                 // View-only visitors and moderators don't need to see where the data lives.
                 <p className="text-[11px] text-fg-muted">Device information</p>
               ) : config ? (
@@ -195,7 +195,7 @@ export function AppShell() {
               </span>
             )}
             <SyncControl />
-            {config?.user && (
+            {config?.user && !auth?.session.moderator && (
               <span
                 className="ml-1 hidden size-7 place-items-center overflow-hidden rounded-full bg-surface-2 text-[11px] font-semibold text-fg-muted sm:grid"
                 title={auth?.session.name ?? config.user}
