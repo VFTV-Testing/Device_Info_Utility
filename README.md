@@ -83,7 +83,6 @@ GitHub Pages for a **private** repository needs a paid plan (GitHub Pro, Team or
 | **JSON Preview** | Read-only, syntax-highlighted view of the current file, with in-file search, copy, record count and sync status. |
 | **Add New Device** | Builds a new identifier from *Device + Port + remaining segments* and shows a live preview of the key. Duplicates are refused, and you can copy values from an existing record. |
 | **Bulk import** | Upload a JSON file, validate it, preview new and changed records, then choose **Add only** or **Update existing**. Each import is one commit. |
-| **Pipeline** | A visible placeholder dropdown (*Select Pipeline (Coming Soon)*). It is not used anywhere in the business logic. |
 | **Safety** | Record-level conflict detection, commits that are checked against the file's SHA with automatic retry, success shown only after GitHub confirms the commit, warnings for unsaved changes, and a confirmation step for every delete. |
 | **UX** | Light and dark themes, responsive layout down to phone width, loading skeletons, empty states, toasts, and keyboard-accessible dropdowns and dialogs. |
 
@@ -245,8 +244,7 @@ The image builds and **runs the test suite** during the build, then runs as the 
 
 1. **Device:** pick a device. The list holds the unique `X101-GER`, `X106-IE`… prefixes found in the file.
 2. **Port:** becomes active once a device is chosen and lists *only that device's* ports. Changing the device always clears the port.
-3. **Pipeline:** a placeholder for a future feature. It has no effect.
-4. The matching record's **full identifier** appears above an editable form with the six fields.
+3. The matching record's **full identifier** appears above an editable form with the six fields.
    - Changed fields are marked and show their previous value. The header shows **Unsaved Changes**.
    - **Save changes** commits to GitHub. The toast links to the commit.
    - **Reset changes** restores the loaded values. **Cancel** closes the record. **Delete record** asks for confirmation first.
@@ -318,7 +316,7 @@ The test suite has 112 tests:
 
 - **`tests/shared`:** identifier parsing (every key in the real file), device and port options, exact and duplicate matching, update, add, delete and conflict logic, and import validation (invalid JSON, missing or non-string properties, duplicate keys, add-only and update modes). It also checks that saving preserves the formatting byte for byte and that a Pipeline property never reaches the output.
 - **`tests/server`:** the real Express app running against an in-memory imitation of the GitHub contents API. Covers fetch, commit messages, minimal diffs, 401/403/429/5xx handling, the missing-file and initialize flow, stale-SHA retry, same-record conflicts, simultaneous saves by two users, all-or-nothing imports, basic auth, GitHub App JWT signing, and the rule that no success is reported when the commit fails.
-- **`tests/ui`:** React Testing Library tests. Covers the Device and Port dropdown behavior, port reset, exact and multiple-match selection, deep links, the Pipeline placeholder (empty, optional, never in the save payload), success shown only after GitHub confirms, conflict UI, required-field validation, and Add Device duplicate rejection and creation.
+- **`tests/ui`:** React Testing Library tests. Covers the Device and Port dropdown behavior, port reset, exact and multiple-match selection, deep links, success shown only after GitHub confirms, conflict UI, required-field validation, and Add Device duplicate rejection and creation.
 
 ---
 
@@ -343,7 +341,7 @@ The test suite has 112 tests:
 │   └── middleware/               Basic auth, security headers, safe error handler
 ├── src/                          React + TypeScript frontend
 │   ├── pages/                    DeviceManager, AllDevices, JsonPreview
-│   ├── components/               layout, device (form, pipeline, conflict), dialogs, ui
+│   ├── components/               layout, device (form, conflict), dialogs, ui
 │   ├── context/                  Data/sync state shared across pages
 │   ├── services/api.ts           Typed API client
 │   ├── hooks/, utils/, lib/, styles/
@@ -351,7 +349,6 @@ The test suite has 112 tests:
 ├── Dockerfile, .env.example, .github/workflows/ci.yml
 ```
 
-**Adding the Pipeline feature later:** all Pipeline code is in [src/components/device/PipelineSelect.tsx](src/components/device/PipelineSelect.tsx). It owns its own state and exposes nothing, so it can be built out without touching device selection, matching or saving.
 
 ---
 

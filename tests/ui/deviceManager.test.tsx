@@ -152,49 +152,6 @@ describe("Device and Port selection", () => {
   });
 });
 
-describe("Pipeline placeholder", () => {
-  it("is an empty, optional dropdown with the placeholder text", async () => {
-    renderApp(fakeClient());
-    const pipeline = await screen.findByLabelText(/Pipeline/);
-    expect(pipeline.tagName).toBe("SELECT");
-    expect(pipeline).not.toBeRequired();
-    expect(pipeline).toHaveValue("");
-    const options = within(pipeline).getAllByRole("option");
-    expect(options).toHaveLength(1);
-    expect(options[0]).toHaveTextContent("Select Pipeline (Coming Soon)");
-  });
-
-  it("does not influence matching or saving, and never reaches the saved data", async () => {
-    const updateRecord = vi.fn(
-      async (key: string, _base: DeviceRecord, values: DeviceRecord): Promise<WriteResult> => ({
-        data: { ...DATA, [key]: values },
-        version: "sha2",
-        fetchedAt: new Date().toISOString(),
-        commit: { sha: "abcdef1234567", message: "Update device information: X101-GER PORT1" },
-      }),
-    );
-    renderApp(fakeClient({ updateRecord }));
-    await screen.findByRole("combobox", { name: "Robot" });
-    await choose("Robot", "X101-GER");
-    await choose("Device port", "PORT1");
-    expect(await screen.findByTestId("matched-key")).toHaveTextContent("X101-GER-PORT1-AVSB-FUT_EMMC_Rayson-DE_PROD-DVBC");
-
-    const user = userEvent.setup();
-    const cver = screen.getByLabelText(/^Cver/);
-    await user.clear(cver);
-    await user.type(cver, "0.68.00");
-    await user.click(screen.getByRole("button", { name: /save changes/i }));
-
-    await waitFor(() => expect(updateRecord).toHaveBeenCalledTimes(1));
-    const [key, base, values] = updateRecord.mock.calls[0]!;
-    expect(key).toBe("X101-GER-PORT1-AVSB-FUT_EMMC_Rayson-DE_PROD-DVBC");
-    expect(base).toEqual(DATA[key]);
-    expect(Object.keys(values)).toEqual(["sprintNo", "Cver", "firmwareVersion", "appVersion", "Hardware", "Country"]);
-    expect(values.Cver).toBe("0.68.00");
-    expect(JSON.stringify(updateRecord.mock.calls)).not.toMatch(/pipeline/i);
-  });
-});
-
 describe("Bulk edit with multiple selections", () => {
   const bulkResult = (data: DeviceData): WriteResult => ({
     data,

@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { parseDeviceId, resolveMatch } from "../../shared/deviceId";
 import { DataStateGate } from "../components/common/DataStateGate";
 import { BulkEditForm } from "../components/device/BulkEditForm";
-import { PipelineSelect } from "../components/device/PipelineSelect";
 import { RecordForm } from "../components/device/RecordForm";
 import { AddDeviceDialog } from "../components/dialogs/AddDeviceDialog";
 import { ConfirmDialog } from "../components/ui/Dialog";
@@ -138,7 +137,7 @@ export function DeviceManagerPage() {
         </div>
 
         <Card className="p-5">
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2">
             <div>
               <label htmlFor="device-select" className="mb-1.5 block text-[13px] font-medium text-fg">
                 Robot
@@ -184,7 +183,6 @@ export function DeviceManagerPage() {
                 }
               />
             </div>
-            <PipelineSelect />
           </div>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-fg-muted">
             <span>
